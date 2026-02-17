@@ -1,0 +1,162 @@
+services:
+  log-aggregator:
+    build: ./log-aggregator
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  user-service:
+    build: ./user-service
+    environment:
+      - SERVICE_NAME=user-service
+      - PORT=3001
+    volumes:
+      - user_service_logs:/var/log/app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  user-logging-sidecar:
+    build: ./logging-sidecar
+    environment:
+      - SERVICE_NAME=user-service
+      - ENVIRONMENT=${ENVIRONMENT}
+      - LOG_AGGREGATOR_URL=http://log-aggregator:8080/logs
+      - LOG_FILE=/var/log/app/app.log
+    volumes:
+      - user_service_logs:/var/log/app:ro
+    depends_on:
+      user-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  user-metrics-sidecar:
+    build: ./metrics-sidecar
+    environment:
+      - SERVICE_NAME=user-service
+      - ENVIRONMENT=${ENVIRONMENT}
+      - SCRAPE_URL=http://user-service:3001/metrics
+      - LISTEN_PORT=9101
+    ports:
+      - "9101:9101"
+    depends_on:
+      user-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9101/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  product-service:
+    build: ./product-service
+    environment:
+      - SERVICE_NAME=product-service
+      - PORT=3002
+    volumes:
+      - product_service_logs:/var/log/app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  product-logging-sidecar:
+    build: ./logging-sidecar
+    environment:
+      - SERVICE_NAME=product-service
+      - ENVIRONMENT=${ENVIRONMENT}
+      - LOG_AGGREGATOR_URL=http://log-aggregator:8080/logs
+      - LOG_FILE=/var/log/app/app.log
+    volumes:
+      - product_service_logs:/var/log/app:ro
+    depends_on:
+      product-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  product-metrics-sidecar:
+    build: ./metrics-sidecar
+    environment:
+      - SERVICE_NAME=product-service
+      - ENVIRONMENT=${ENVIRONMENT}
+      - SCRAPE_URL=http://product-service:3002/metrics
+      - LISTEN_PORT=9102
+    ports:
+      - "9102:9102"
+    depends_on:
+      product-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9102/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  order-service:
+    build: ./order-service
+    environment:
+      - SERVICE_NAME=order-service
+      - PORT=3003
+    volumes:
+      - order_service_logs:/var/log/app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3003/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  order-logging-sidecar:
+    build: ./logging-sidecar
+    environment:
+      - SERVICE_NAME=order-service
+      - ENVIRONMENT=${ENVIRONMENT}
+      - LOG_AGGREGATOR_URL=http://log-aggregator:8080/logs
+      - LOG_FILE=/var/log/app/app.log
+    volumes:
+      - order_service_logs:/var/log/app:ro
+    depends_on:
+      order-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  order-metrics-sidecar:
+    build: ./metrics-sidecar
+    environment:
+      - SERVICE_NAME=order-service
+      - ENVIRONMENT=${ENVIRONMENT}
+      - SCRAPE_URL=http://order-service:3003/metrics
+      - LISTEN_PORT=9103
+    ports:
+      - "9103:9103"
+    depends_on:
+      order-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9103/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  user_service_logs: {}
+  product_service_logs: {}
+  order_service_logs: {}
