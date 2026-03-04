@@ -1,0 +1,5 @@
+This is a short sample document for the demo.
+
+It demonstrates how the Real-Time Streaming RAG Application ingests documents and answers queries based on uploaded content.
+
+Key point: The RAG pipeline retrieves context, constructs a prompt with citations, and streams token responses back to the frontend.

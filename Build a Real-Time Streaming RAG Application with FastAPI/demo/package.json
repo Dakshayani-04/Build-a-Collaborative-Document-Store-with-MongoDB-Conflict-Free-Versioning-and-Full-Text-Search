@@ -1,0 +1,17 @@
+{
+  "name": "rAG-demo-recorder",
+  "version": "1.1.0",
+  "description": "Scripts to record automated demo of the Real-Time Streaming RAG app using Playwright and upload to YouTube.",
+  "scripts": {
+    "install-browsers": "npx playwright install chromium",
+    "record": "node record_demo.js",
+    "convert": "ffmpeg -y -i ./videos/video.webm -c:v libx264 -crf 23 ./videos/video.mp4",
+    "all": "npm run install-browsers && npm run record && npm run convert",
+    "upload": "node upload_youtube.js"
+  },
+  "dependencies": {
+    "playwright": "^1.42.0",
+    "googleapis": "^109.0.0",
+    "minimist": "^1.2.8"
+  }
+}
