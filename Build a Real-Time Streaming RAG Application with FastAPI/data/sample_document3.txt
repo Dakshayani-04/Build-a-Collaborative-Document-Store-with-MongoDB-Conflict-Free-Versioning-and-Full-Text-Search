@@ -1,0 +1,72 @@
+# Sample Document 3: Docker and Containerization
+
+Docker has revolutionized application deployment by introducing containerization, a lightweight alternative to traditional virtual machines. Containers encapsulate applications and their dependencies, ensuring consistency across different environments.
+
+## What is Docker?
+
+Docker is a containerization platform that allows developers to package applications, libraries, and dependencies into self-contained units called containers. These containers can run consistently on any system that has Docker installed.
+
+## Docker Concepts
+
+### Images
+Docker images are read-only templates that contain everything needed to run an application:
+- Application code
+- Runtime environment
+- System tools and libraries
+- Environment variables
+- Entry point specifications
+
+### Containers
+Containers are runtime instances of Docker images. They are lightweight, isolated, and can start/stop quickly compared to virtual machines.
+
+### Dockerfile
+A Dockerfile is a text file containing instructions to build a Docker image. Common instructions include:
+- FROM: Base image
+- RUN: Execute commands during build
+- COPY: Copy files from host to image
+- CMD: Default command when container starts
+- EXPOSE: Document which ports the container listens on
+
+## Docker Workflow
+
+1. **Write Dockerfile**: Define application requirements and dependencies
+2. **Build Image**: Execute `docker build` to create the image
+3. **Push to Registry**: Upload image to Docker Hub or private registry
+4. **Run Container**: Create and start container from image
+5. **Monitor and Update**: Update image as needed
+
+## Docker Benefits
+
+- **Consistency**: Same image runs the same way everywhere
+- **Isolation**: Containers don't interfere with each other
+- **Scalability**: Easy to scale applications horizontally
+- **Development**: Local development environment matches production
+- **Efficiency**: Lightweight compared to virtual machines
+- **Microservices**: Ideal for microservices architecture
+
+## Docker Compose
+
+Docker Compose is a tool for defining and running multi-container applications using YAML configuration files. It allows developers to:
+- Define multiple services in a single file
+- Manage network and volume configurations
+- Orchestrate container startup and lifecycle
+- Simplify local development workflows
+
+## Container Orchestration
+
+For production environments with many containers:
+- **Kubernetes**: Industry standard orchestration platform
+- **Docker Swarm**: Simpler Docker-native orchestration
+- **AWS ECS**: Amazon's container service
+- **Azure Container Instances**: Microsoft's container service
+
+## Docker Best Practices
+
+1. Use official base images
+2. Minimize layer count
+3. Optimize image size
+4. Use .dockerignore files
+5. Run containers as non-root users
+6. Implement health checks
+7. Use specific version tags
+8. Implement proper logging and monitoring

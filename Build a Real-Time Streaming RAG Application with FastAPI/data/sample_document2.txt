@@ -1,0 +1,71 @@
+# Sample Document 2: Cloud Computing Fundamentals
+
+Cloud computing represents a paradigm shift in how organizations deploy and manage IT infrastructure and applications. Instead of maintaining physical servers on-premises, organizations can now leverage cloud providers' resources over the internet.
+
+## What is Cloud Computing?
+
+Cloud computing is the delivery of computing services—including servers, storage, databases, networking, software, and analytics—over the Internet to offer faster innovation and flexible resources.
+
+## Types of Cloud Services
+
+### Infrastructure as a Service (IaaS)
+IaaS provides virtualized computing resources over the internet. Examples include:
+- Amazon EC2: Virtual machines in the cloud
+- Microsoft Azure VMs: Scalable computing resources
+- Google Compute Engine: Configurable compute services
+
+### Platform as a Service (PaaS)
+PaaS offers a higher-level abstraction for application development and deployment:
+- Heroku: Application platform
+- Google App Engine: Fully managed platform
+- AWS Elastic Beanstalk: Application hosting
+
+### Software as a Service (SaaS)
+SaaS delivers applications over the internet on a subscription basis:
+- Salesforce: Customer relationship management
+- Microsoft Office 365: Productivity suite
+- Slack: Team communication
+
+## Cloud Deployment Models
+
+### Public Cloud
+Resources are owned and operated by cloud service providers and shared among multiple users. Characteristics include:
+- Cost-effective
+- Scalable
+- Accessible from anywhere
+- Least control over infrastructure
+
+### Private Cloud
+Infrastructure is dedicated to a single organization, either on-premises or hosted by a provider. Benefits include:
+- Enhanced security
+- Better control
+- Compliance alignment
+- Higher costs
+
+### Hybrid Cloud
+Combines public and private cloud resources, allowing organizations to leverage benefits of both models.
+
+## Cloud Computing Benefits
+
+1. **Cost Reduction**: Pay-as-you-go model eliminates capital expenditure
+2. **Scalability**: Easily scale resources up or down based on demand
+3. **Reliability**: Built-in redundancy and disaster recovery
+4. **Security**: Professional security management and compliance
+5. **Performance**: High availability and low latency
+6. **Accessibility**: Access services from anywhere with internet connection
+
+## Cloud Computing Challenges
+
+- Security and privacy concerns
+- Vendor lock-in risks
+- Compliance and regulatory issues
+- Integration with existing systems
+- Skill gaps in cloud technologies
+- Network dependencies
+
+## Major Cloud Providers
+
+1. Amazon Web Services (AWS): Market leader with vast service offerings
+2. Microsoft Azure: Strong enterprise integration
+3. Google Cloud Platform: Excellent data analytics capabilities
+4. IBM Cloud: Enterprise focus
