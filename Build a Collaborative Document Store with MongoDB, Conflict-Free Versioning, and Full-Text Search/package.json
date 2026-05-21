@@ -1,0 +1,23 @@
+{
+  "name": "collaborative-wiki-backend",
+  "version": "1.0.0",
+  "description": "Collaborative document store with MongoDB, OCC, analytics, and search",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/scripts/seed.js",
+    "migrate:author": "node scripts/migrate_author_schema.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "joi": "^17.13.3",
+    "mongoose": "^8.6.3",
+    "slugify": "^1.6.6"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
